@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Subscription Management Dashboard</title>
+    <link rel="stylesheet" href="SaaS.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <h2>SaaSify</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#"><i class="fa-solid fa-credit-card"></i> Subscriptions</a>
+                <a href="#"><i class="fa-solid fa-wallet"></i> Billing</a>
+                <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search subscriptions...">
+                </div>
+                <div class="user-profile">
+                    <i class="fa-regular fa-bell icon-bell"></i>
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User Avatar" class="avatar">
+                    <span class="user-name">Amit Sharma</span>
+                </div>
+            </header>
+
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="card-icon icon-purple"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <div class="card-info">
+                        <h3>Total Monthly Spend</h3>
+                        <p class="metric-value">₹<span id="total-spend">0.00</span></p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="card-icon icon-blue"><i class="fa-solid fa-box"></i></div>
+                    <div class="card-info">
+                        <h3>Active Subscriptions</h3>
+                        <p class="metric-value"><span id="active-count">0</span></p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="card-icon icon-orange"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div class="card-info">
+                        <h3>Next Renewal</h3>
+                        <p class="metric-value" id="next-renewal-date">N/A</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Tracked Subscriptions</h2>
+                    <button class="btn-primary" id="open-modal-btn">
+                        <i class="fa-solid fa-plus"></i> Add Subscription
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="subs-table">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Plan</th>
+                                <th>Cost</th>
+                                <th>Billing Cycle</th>
+                                <th>Next Renewal</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subs-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="subscription-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Subscription</h3>
+                <button class="close-btn" id="close-modal-btn">&times;</button>
+            </div>
+            <form id="subscription-form">
+                <input type="hidden" id="sub-id">
+                <div class="form-group">
+                    <label for="sub-name">Service/App Name</label>
+                    <input type="text" id="sub-name" required placeholder="e.g., Netflix, AWS, Slack">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sub-plan">Plan Type</label>
+                        <input type="text" id="sub-plan" required placeholder="e.g., Premium, Pro, Basic">
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-cost">Cost (₹)</label>
+                        <input type="number" id="sub-cost" step="0.01" required placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sub-cycle">Billing Cycle</label>
+                        <select id="sub-cycle">
+                            <option value="Monthly">Monthly</option>
+                            <option value="Yearly">Yearly</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-renewal">Next Renewal Date</label>
+                        <input type="date" id="sub-renewal" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="sub-status">Status</label>
+                    <select id="sub-status">
+                        <option value="Active">Active</option>
+                        <option value="Paused">Paused</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Subscription</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="SaaS.js"></script>
+</body>
+</html>
